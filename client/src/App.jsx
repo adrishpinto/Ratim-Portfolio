@@ -1,5 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
-
+import image1 from "./assets/2.jpeg";
+import image2 from "./assets/1.jpeg";
+import image3 from "./assets/3.jpeg";
 /* ---------- Fill these in before publishing ---------- */
 const EMAIL = "[Add email address]";
 const PHONE = "[Add contact number]";
@@ -87,6 +89,25 @@ function Section({ id, title, children, narrow = true }) {
 const Prose = ({ children }) => (
   <p className="text-[1.05rem] leading-8 text-stone-600">{children}</p>
 );
+
+/* Framed photo: soft tinted backdrop offset behind a white-bordered image */
+function Photo({ src, alt, className = "", shape = "rounded-3xl", tilt = 0 }) {
+  return (
+    <div className={`relative ${className}`}>
+      <div
+        aria-hidden
+        className={`absolute inset-0 translate-x-3 translate-y-3 bg-gradient-to-br from-rose-200/70 to-violet-200/70 ${shape}`}
+      />
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        style={{ transform: `rotate(${tilt}deg)` }}
+        className={`relative h-full w-full border-4 border-white object-cover shadow-xl shadow-rose-200/50 ${shape}`}
+      />
+    </div>
+  );
+}
 
 export default function Portfolio() {
   const reduce = useReducedMotion();
@@ -193,16 +214,30 @@ export default function Portfolio() {
           </motion.a>
         </section>
 
-        <Section id="about" title="About me">
-          <Reveal className="rounded-[2rem] border border-white/80 bg-white/70 p-8 text-center shadow-[0_20px_60px_-25px_rgba(190,24,93,0.25)] backdrop-blur-xl sm:p-10">
-            <Prose>
-              I'm Ratim Shithung, a B.A.B.Ed graduate from Kamjong, Manipur. I'm
-              passionate about teaching, connecting with students, and creating
-              a positive learning environment. I enjoy exploring new ways to
-              make learning interesting, interactive, and meaningful for
-              everyone.
-            </Prose>
-          </Reveal>
+        {/* About: arched portrait beside the text */}
+        <Section id="about" title="About me" narrow={false}>
+          <div className="grid items-center gap-10 md:grid-cols-[minmax(0,18rem)_1fr]">
+            <Reveal>
+              <Photo
+                src={image3}
+                alt="Ratim Shithung"
+                shape="rounded-t-[999px] rounded-b-3xl"
+                className="mx-auto aspect-[3/4] w-full max-w-[18rem]"
+              />
+            </Reveal>
+            <Reveal
+              delay={0.1}
+              className="rounded-[2rem] border border-white/80 bg-white/70 p-8 text-center shadow-[0_20px_60px_-25px_rgba(190,24,93,0.25)] backdrop-blur-xl md:text-left"
+            >
+              <Prose>
+                I'm Ratim Shithung, a B.A.B.Ed graduate from Kamjong, Manipur.
+                I'm passionate about teaching, connecting with students, and
+                creating a positive learning environment. I enjoy exploring new
+                ways to make learning interesting, interactive, and meaningful
+                for everyone.
+              </Prose>
+            </Reveal>
+          </div>
         </Section>
 
         <Section id="philosophy" title="Teaching philosophy">
@@ -246,7 +281,16 @@ export default function Portfolio() {
           </Reveal>
         </Section>
 
+        {/* Experience: wide photo banner leads into the timeline */}
         <Section id="experience" title="Teaching experience">
+          <Reveal className="mb-14">
+            <Photo
+              src={image1}
+              alt="Ratim during her teaching experience"
+              className="aspect-[16/10] w-full"
+              tilt={-1}
+            />
+          </Reveal>
           <ol className="relative space-y-10 border-l-2 border-rose-200 pl-8">
             {experience.map((e) => (
               <li key={e.title} className="relative">
@@ -294,25 +338,36 @@ export default function Portfolio() {
           </Reveal>
         </Section>
 
-        <Section id="reflection" title="Reflection">
-          <Reveal className="rounded-[2rem] bg-gradient-to-br from-rose-100/80 to-violet-100/80 p-8 text-center sm:p-10">
-            <div className="space-y-4">
-              <Prose>
-                Looking back on my journey so far, I've realised that becoming a
-                teacher is just as much about learning as it is about teaching.
-                Every experience, whether it was observing teachers, interacting
-                with students, or learning from my own professors, has taught me
-                something valuable.
-              </Prose>
-              <Prose>
-                I've grown more confident, learned to communicate better, and
-                developed a deeper appreciation for the role educators play in
-                shaping young minds. I know I still have a lot to learn, but I'm
-                excited about the journey ahead and the kind of teacher I hope
-                to become.
-              </Prose>
-            </div>
-          </Reveal>
+        {/* Reflection: photo + text side by side */}
+        <Section id="reflection" title="Reflection" narrow={false}>
+          <div className="grid items-center gap-10 md:grid-cols-[1fr_minmax(0,18rem)]">
+            <Reveal className="order-2 rounded-[2rem] bg-gradient-to-br from-rose-100/80 to-violet-100/80 p-8 text-center sm:p-10 md:order-1 md:text-left">
+              <div className="space-y-4">
+                <Prose>
+                  Looking back on my journey so far, I've realised that becoming
+                  a teacher is just as much about learning as it is about
+                  teaching. Every experience, whether it was observing teachers,
+                  interacting with students, or learning from my own professors,
+                  has taught me something valuable.
+                </Prose>
+                <Prose>
+                  I've grown more confident, learned to communicate better, and
+                  developed a deeper appreciation for the role educators play in
+                  shaping young minds. I know I still have a lot to learn, but
+                  I'm excited about the journey ahead and the kind of teacher I
+                  hope to become.
+                </Prose>
+              </div>
+            </Reveal>
+            <Reveal delay={0.1} className="order-1 md:order-2">
+              <Photo
+                src={image2}
+                alt="A moment from my journey"
+                className="mx-auto aspect-[4/5] w-full max-w-[18rem]"
+                tilt={2}
+              />
+            </Reveal>
+          </div>
         </Section>
 
         <Section id="contact" title="Contact me">
